@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust in de Stad - Interactive Map</title>
+
+    <!-- Google Fonts: Biophilic / Scandinavian style -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- MapLibre CSS (Free alternative to Mapbox) -->
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+
+    <!-- Tailwind CSS for rapid UI styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config for Biophilic Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#FAF9F6', // Soft off-white
+                        'brand-green': '#2C3E2E', // Natural green
+                        'brand-accent': '#E2D3B8', // Subtle beige
+                        'brand-blue': '#7CA1B4', // Sky blue
+                        'brand-light-green': '#E9EDE6',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #FAF9F6; overflow: hidden; }
+        
+        /* Map container styling */
+        #map-container { width: 100%; height: 100vh; position: absolute; top: 0; left: 0; z-index: 1; }
+        
+        /* Subtle Biophilic Map Filter */
+        .maplibregl-canvas {
+            filter: grayscale(0.2) sepia(0.1) hue-rotate(180deg) saturate(0.6) brightness(1.05);
+        }
+
+        /* Hide maplibre controls slightly to keep it minimal */
+        .maplibregl-ctrl-bottom-right { display: none; }
+        
+        /* Custom UI Layer */
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none; /* Let clicks pass through to map */
+            display: flex;
+        }
+
+        /* Interactive Elements */
+        .pointer-events-auto { pointer-events: auto; }
+
+        /* Custom Marker CSS */
+        .marker-pin {
+            width: 32px;
+            height: 32px;
+            background-color: #2C3E2E; /* brand-green */
+            border: 3px solid #FAF9F6; /* brand-bg */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FAF9F6;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(44, 62, 46, 0.4);
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .marker-pin:hover, .marker-pin.active {
+            transform: scale(1.2);
+            background-color: #E2D3B8; /* brand-accent */
+            color: #2C3E2E;
+        }
+
+        /* Scrollbar styling for sidebar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+    </style>
+
+    <!-- React, ReactDOM, Babel, MapLibre, GSAP -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Lucide Icons via Feather -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- React App -->
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useMemo } = React;
+
+        // Data for locations
+        const LOCATIONS = [
+            { id: 1, name: "Rokin", type: "Startpunt", category: "quiet", desc: "Het drukke beginpunt waar we de hectiek van de stad achter ons laten en ons richten op de rust van het water.", coords: [4.8926, 52.3704], img: "assets/images/rokin-metro.png" },
+            { id: 2, name: "Begijnhof", type: "Stille Plek", category: "quiet", desc: "Een stil, historisch hofje midden in de stad waar al eeuwenlang stilte wordt bewaard.", coords: [4.8900, 52.3687], img: "assets/images/begijnhof.png" },
+            { id: 3, name: "Hartenstraat", type: "Cultuur", category: "quiet", desc: "Karakteristieke Negen Straatjes waar we details in de architectuur leren zien die je normaal voorbijloopt.", coords: [4.8856, 52.3718], img: "assets/images/hartenstraat.png" },
+            { id: 4, name: "Runstraat", type: "Sfeer", category: "relax", desc: "Een levendige straat vol sfeer en inspirerende etalages, waar we de zintuigen prikkelen.", coords: [4.8853, 52.3698], img: "assets/images/hartenstraat.png" },
+            { id: 5, name: "Leliegracht", type: "Water", category: "nature", desc: "Een kalme gracht waar water en de groei van de stad op harmonieuze wijze samenkomen.", coords: [4.8851, 52.3746], img: "assets/images/leliegracht.png" },
+            { id: 6, name: "Westerkerk", type: "Uitzicht", category: "quiet", desc: "Een symbool van Amsterdam dat rust en overzicht biedt over de Jordaan.", coords: [4.8842, 52.3744], img: "assets/images/westerkerk.png" },
+            { id: 7, name: "Café ’t Papeneiland", type: "Koffiepauze", category: "cafe", desc: "Een warme koffiepauze in een klassieke, lokale bruine kroeg die geborgenheid biedt.", coords: [4.8863, 52.3789], img: "assets/images/papeneiland.png" },
+            { id: 8, name: "Haarlemmerstraat", type: "Sfeer", category: "relax", desc: "Een mix van lokaal leven en ontspannen sfeer richting ons eindpunt in het groen.", coords: [4.8893, 52.3812], img: "assets/images/haarlemmerstraat.png" },
+            { id: 9, name: "Westerpark", type: "Park", category: "nature", desc: "Het groene eindpunt van de tour. Hier doen we een korte mindfulness oefening.", coords: [4.8722, 52.3862], img: "assets/images/westerpark.png" }
+        ];
+
+        // Categories
+        const CATEGORIES = [
+            { id: 'all', name: 'Alles', icon: 'map' },
+            { id: 'nature', name: 'Parken & Natuur', icon: 'tree-pine' },
+            { id: 'cafe', name: 'Stille Cafés', icon: 'coffee' },
+            { id: 'quiet', name: 'Verborgen Hofjes', icon: 'sun' },
+            { id: 'relax', name: 'Ontspanning', icon: 'heart' }
+        ];
+
+        const App = () => {
+            const mapContainerRef = useRef(null);
+            const mapRef = useRef(null);
+            const markersRef = useRef([]);
+            const [mapLoaded, setMapLoaded] = useState(false);
+            
+            const [searchQuery, setSearchQuery] = useState('');
+            const [activeCategory, setActiveCategory] = useState('all');
+            const [selectedLocation, setSelectedLocation] = useState(null);
+
+            const infoCardRef = useRef(null);
+            const sidebarRef = useRef(null);
+
+            // Check for location parameter on load
+            useEffect(() => {
+                if (mapLoaded) {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const locId = parseInt(urlParams.get('location'));
+                    if (locId) {
+                        const targetLoc = LOCATIONS.find(l => l.id === locId);
+                        if (targetLoc) {
+                            // Small delay to let animations settle
+                            setTimeout(() => handleSelectLocation(targetLoc), 800);
+                        }
+                    }
+                }
+            }, [mapLoaded]);
+
+            // Filter locations
+            const filteredLocations = useMemo(() => {
+                return LOCATIONS.filter(loc => {
+                    const matchesSearch = loc.name.toLowerCase().includes(searchQuery.toLowerCase());
+                    const matchesCategory = activeCategory === 'all' || loc.category === activeCategory;
+                    return matchesSearch && matchesCategory;
+                });
+            }, [searchQuery, activeCategory]);
+
+            // Initialize Map
+            useEffect(() => {
+                if (mapRef.current) return;
+
+                mapRef.current = new maplibregl.Map({
+                    container: mapContainerRef.current,
+                    style: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
+                    center: [4.885, 52.375], // Centered on the route
+                    zoom: 14,
+                    pitch: 45,
+                    bearing: -17.6,
+                    attributionControl: false
+                });
+
+                mapRef.current.on('load', () => {
+                    setMapLoaded(true);
+                    
+                    // Add smooth 3D buildings
+                    mapRef.current.addLayer({
+                        'id': '3d-buildings',
+                        'source': 'carto',
+                        'source-layer': 'building',
+                        'filter': ['==', 'extrude', 'true'],
+                        'type': 'fill-extrusion',
+                        'minzoom': 15,
+                        'paint': {
+                            'fill-extrusion-color': '#FAF9F6',
+                            'fill-extrusion-height': ['get', 'height'],
+                            'fill-extrusion-base': ['get', 'min_height'],
+                            'fill-extrusion-opacity': 0.6
+                        }
+                    });
+
+                    // Add Route Line
+                    mapRef.current.addSource('route', {
+                        'type': 'geojson',
+                        'data': {
+                            'type': 'Feature',
+                            'properties': {},
+                            'geometry': {
+                                'type': 'LineString',
+                                'coordinates': LOCATIONS.map(loc => loc.coords)
+                            }
+                        }
+                    });
+
+                    mapRef.current.addLayer({
+                        'id': 'route-line',
+                        'type': 'line',
+                        'source': 'route',
+                        'layout': {
+                            'line-join': 'round',
+                            'line-cap': 'round'
+                        },
+                        'paint': {
+                            'line-color': '#2C3E2E',
+                            'line-width': 3,
+                            'line-dasharray': [2, 2]
+                        }
+                    });
+                });
+
+                return () => {
+                    if (mapRef.current) {
+                        mapRef.current.remove();
+                        mapRef.current = null;
+                    }
+                };
+            }, []);
+
+            // Update Markers when filters change
+            useEffect(() => {
+                if (!mapLoaded) return;
+
+                // Clear old markers
+                markersRef.current.forEach(marker => marker.remove());
+                markersRef.current = [];
+
+                filteredLocations.forEach(loc => {
+                    // Create element
+                    const el = document.createElement('div');
+                    el.className = 'marker-pin';
+                    el.innerHTML = `<span>${loc.id}</span>`;
+                    
+                    // Highlight if selected
+                    if (selectedLocation && selectedLocation.id === loc.id) {
+                        el.classList.add('active');
+                    }
+
+                    el.addEventListener('click', () => {
+                        handleSelectLocation(loc);
+                    });
+
+                    const marker = new maplibregl.Marker({ element: el })
+                        .setLngLat(loc.coords)
+                        .addTo(mapRef.current);
+                    
+                    markersRef.current.push(marker);
+                });
+
+                // Re-render feather icons if needed
+                setTimeout(() => { if(window.feather) feather.replace(); }, 100);
+            }, [filteredLocations, mapLoaded, selectedLocation]);
+
+            // Entrance GSAP Animation
+            useEffect(() => {
+                gsap.fromTo(sidebarRef.current, 
+                    { x: -50, opacity: 0 }, 
+                    { x: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.2 }
+                );
+            }, []);
+
+            // Animate Info Card on Selection
+            useEffect(() => {
+                if (selectedLocation && infoCardRef.current) {
+                    gsap.fromTo(infoCardRef.current,
+                        { y: 50, opacity: 0, scale: 0.95 },
+                        { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.2)" }
+                    );
+                }
+            }, [selectedLocation]);
+
+            const handleSelectLocation = (loc) => {
+                setSelectedLocation(loc);
+                
+                // Fly to location gracefully
+                if (mapRef.current) {
+                    mapRef.current.flyTo({
+                        center: loc.coords,
+                        zoom: 15.5,
+                        pitch: 50,
+                        speed: 1.2,
+                        curve: 1.4,
+                        easing: (t) => t * (2 - t)
+                    });
+                }
+            };
+
+            const closeInfoCard = () => {
+                gsap.to(infoCardRef.current, {
+                    y: 20, opacity: 0, duration: 0.3, ease: "power2.in",
+                    onComplete: () => setSelectedLocation(null)
+                });
+                
+                // Reset map view slightly
+                if (mapRef.current) {
+                    mapRef.current.flyTo({
+                        zoom: 14,
+                        pitch: 45,
+                        speed: 0.8
+                    });
+                }
+            };
+
+            return (
+                <div className="relative w-full h-screen font-sans text-brand-green overflow-hidden">
+                    
+                    {/* The Map */}
+                    <div ref={mapContainerRef} id="map-container"></div>
+
+                    {/* UI Overlay */}
+                    <div id="ui-layer">
+                        
+                        {/* Sidebar */}
+                        <div ref={sidebarRef} className="pointer-events-auto h-full w-full md:w-96 bg-brand-bg/95 backdrop-blur-md shadow-2xl border-r border-brand-green/10 flex flex-col transition-all">
+                            
+                            {/* Header */}
+                            <div className="p-8 border-b border-brand-green/10">
+                                <a href="index.html" className="inline-flex items-center gap-2 text-sm font-medium text-brand-green opacity-60 hover:opacity-100 transition-all mb-4 group">
+                                    <i data-feather="arrow-left" className="w-4 h-4 transition-transform group-hover:-translate-x-1"></i>
+                                    Terug naar Home
+                                </a>
+                                <h1 className="font-serif text-3xl font-semibold mb-2">Rust in de Stad</h1>
+                                <p className="text-sm opacity-75 font-light">Vind jouw moment van rust in Amsterdam, speciaal voor de zorg.</p>
+                            </div>
+
+                            {/* Search */}
+                            <div className="p-6 pb-2">
+                                <div className="relative">
+                                    <i data-feather="search" className="absolute left-4 top-3.5 w-5 h-5 opacity-40"></i>
+                                    <input 
+                                        type="text" 
+                                        placeholder="Zoek een locatie..." 
+                                        className="w-full bg-white border border-brand-green/10 rounded-full py-3 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-brand-accent transition-all shadow-sm"
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Filters */}
+                            <div className="px-6 py-4 flex flex-wrap gap-2">
+                                {CATEGORIES.map(cat => (
+                                    <button 
+                                        key={cat.id}
+                                        onClick={() => setActiveCategory(cat.id)}
+                                        className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${activeCategory === cat.id ? 'bg-brand-green text-brand-bg shadow-md' : 'bg-white border border-brand-green/10 hover:bg-brand-accent/20'}`}
+                                    >
+                                        <i data-feather={cat.icon} className="w-4 h-4"></i>
+                                        {cat.name}
+                                    </button>
+                                ))}
+                            </div>
+
+                            {/* Location List */}
+                            <div className="flex-1 overflow-y-auto p-4 space-y-3">
+                                {filteredLocations.length === 0 ? (
+                                    <div className="text-center p-8 opacity-50">Geen locaties gevonden...</div>
+                                ) : (
+                                    filteredLocations.map(loc => (
+                                        <div 
+                                            key={loc.id} 
+                                            onClick={() => handleSelectLocation(loc)}
+                                            className={`p-4 rounded-2xl cursor-pointer transition-all border ${selectedLocation?.id === loc.id ? 'bg-white border-brand-accent shadow-md transform scale-[1.02]' : 'bg-white/50 border-transparent hover:bg-white hover:shadow-sm'}`}
+                                        >
+                                            <div className="flex items-center justify-between">
+                                                <h3 className="font-serif font-semibold text-lg">{loc.name}</h3>
+                                                <span className="text-xs bg-brand-light-green px-2 py-1 rounded-full text-brand-green/80">{loc.type}</span>
+                                            </div>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Floating Info Card (Right Side) */}
+                        <div className="pointer-events-auto absolute top-auto bottom-8 left-4 right-4 md:left-auto md:top-8 md:bottom-auto md:right-8 md:w-[400px]">
+                            {selectedLocation && (
+                                <div ref={infoCardRef} className="bg-brand-bg rounded-3xl overflow-hidden shadow-2xl border border-white/50 relative">
+                                    <button 
+                                        onClick={closeInfoCard}
+                                        className="absolute top-4 right-4 z-10 w-8 h-8 bg-brand-bg/80 backdrop-blur-sm rounded-full flex items-center justify-center text-brand-green hover:bg-white transition-colors"
+                                    >
+                                        <i data-feather="x" className="w-4 h-4"></i>
+                                    </button>
+                                    
+                                    <div className="h-48 w-full relative">
+                                        <div className="absolute inset-0 bg-brand-green/20 mix-blend-multiply z-0"></div>
+                                        <img src={selectedLocation.img} alt={selectedLocation.name} className="w-full h-full object-cover" />
+                                    </div>
+                                    
+                                    <div className="p-8">
+                                        <span className="text-xs font-bold uppercase tracking-widest text-brand-blue mb-2 block">{selectedLocation.type}</span>
+                                        <h2 className="font-serif text-3xl font-semibold mb-3">{selectedLocation.name}</h2>
+                                        <p className="opacity-80 leading-relaxed mb-6 font-light">{selectedLocation.desc}</p>
+                                        
+                                        <button className="w-full py-4 rounded-xl bg-brand-green text-brand-bg font-semibold hover:bg-[#1f2c20] transition-colors shadow-lg shadow-brand-green/20 flex justify-center items-center gap-2">
+                                            <i data-feather="navigation" className="w-4 h-4"></i>
+                                            Start Looproute
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+
+        // Init icons
+        setTimeout(() => { if(window.feather) feather.replace(); }, 500);
+    </script>
+</body>
+</html>

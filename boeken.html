@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust in de Stad | Aanvragen</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .compact-booking {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--color-white);
+            border-radius: var(--radius-large);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            display: flex;
+        }
+        .booking-sidebar {
+            background-color: var(--color-bg-alt);
+            padding: 3rem 2rem;
+            width: 35%;
+            border-right: 1px solid rgba(0,0,0,0.05);
+        }
+        .booking-main {
+            padding: 3rem;
+            width: 65%;
+        }
+        .booking-hero-simple {
+            padding: 150px 0 40px 0;
+            text-align: center;
+        }
+        .sidebar-item {
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .sidebar-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            font-family: var(--font-sans);
+            font-weight: 600;
+        }
+        .sidebar-item p {
+            margin: 0;
+            line-height: 1.4;
+            color: var(--color-text-light);
+        }
+        .form-control-compact {
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            background-color: #fcfcfc;
+            border: 1px solid #eaeaea;
+        }
+        .form-group-compact {
+            margin-bottom: 1rem;
+        }
+        .form-group-compact label {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            display: block;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+        @media (max-width: 768px) {
+            .compact-booking {
+                flex-direction: column;
+            }
+            .booking-sidebar, .booking-main {
+                width: 100%;
+            }
+            .booking-sidebar {
+                border-right: none;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+        }
+    </style>
+</head>
+<body class="booking-page">
+
+    <!-- Sticky Navigation (Exact match met index.html, maar met index.html links en class 'scrolled' by default) -->
+    <header class="navbar scrolled">
+        <div class="nav-container container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="Rust in de Stad Logo" class="nav-logo" onerror="this.onerror=null; this.src=''; this.alt='Rust in de Stad'; this.className='logo-text fallback';">
+            </a>
+            <div class="nav-links">
+                <a href="index.html#info">Over de Tour</a>
+                <a href="index.html#route">De Route</a>
+                <a href="boeken.html">Aanvragen</a>
+                <a href="index.html#partners">Partners</a>
+                <a href="index.html#faq">FAQ</a>
+                <button id="theme-toggle" class="btn-theme" aria-label="Schakel Nachtmodus in" title="Dag/Nacht Modus">🌓</button>
+            </div><button class="menu-toggle" aria-label="Menu openen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu">
+        <div class="mobile-nav-links">
+            <a href="index.html#info">Over de Tour</a>
+            <a href="index.html#route">De Route</a>
+            <a href="boeken.html">Aanvragen</a>
+            <a href="index.html#partners">Partners</a>
+            <a href="index.html#faq">FAQ</a>
+            <button id="theme-toggle-mobile" class="btn-theme" aria-label="Schakel Nachtmodus in" title="Dag/Nacht Modus">🌓 Nachtmodus</button>
+        </div>
+    </div>
+
+    <!-- Compact Hero -->
+    <header class="booking-hero-simple">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--color-text);">Tour Aanvragen</h1>
+            <p style="color: var(--color-text-light); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Een rustgevende B2B stadstour, speciaal ontworpen om zorgteams te ontzorgen.</p>
+        </div>
+    </header>
+
+    <!-- Compact Booking Card (ZONDER REVEAL CLASSES ZODAT HET ALTIJD ZICHTBAAR IS) -->
+    <section style="padding-bottom: 80px;">
+        <div class="container">
+            <div class="compact-booking">
+                
+                <!-- Sidebar Info -->
+                <div class="booking-sidebar">
+                    <h3 style="font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--color-text);">Tour Details</h3>
+                    
+                    <div class="sidebar-item">
+                        <h4>Duur & Inhoud</h4>
+                        <p>3 tot 3,5 uur te voet, inclusief horecapauze en begeleide mindfulness in het groen.</p>
+                    </div>
+                    
+                    <div class="sidebar-item">
+                        <h4>Groepsgrootte</h4>
+                        <p>Maximaal 10 personen per gids voor optimale rust en intimiteit.</p>
+                    </div>
+
+                    <div class="sidebar-item" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,0.1);">
+                        <h4>Tarieven (excl. btw)</h4>
+                        <p style="margin-bottom: 0.5rem;">Zorgmedewerker: <strong>€ 0,-</strong><br>
+                        Organisatie: <strong>€ 25,- p.p.</strong></p>
+                        <div id="sidebar-dynamic-price" style="background: rgba(255,255,255,0.5); padding: 10px; border-radius: 6px; font-weight: 600; color: var(--color-accent); font-size: 0.95rem;">
+                            Verwacht: 10 x € 25 = € 250,00
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Form -->
+                <div class="booking-main">
+                    <div id="booking-form-container">
+                        <form id="b2b-booking-form">
+                            <div class="form-row" style="gap: 1rem;">
+                                <div class="form-group-compact" style="flex: 1;">
+                                    <label for="orgName">Organisatie *</label>
+                                    <input type="text" id="orgName" class="form-control-compact" style="width: 100%;" required placeholder="Bijv. OLVG">
+                                </div>
+                                <div class="form-group-compact" style="flex: 1;">
+                                    <label for="contactName">Contactpersoon *</label>
+                                    <input type="text" id="contactName" class="form-control-compact" style="width: 100%;" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row" style="gap: 1rem;">
+                                <div class="form-group-compact" style="flex: 1;">
+                                    <label for="contactEmail">E-mailadres (werk) *</label>
+                                    <input type="email" id="contactEmail" class="form-control-compact" style="width: 100%;" required>
+                                </div>
+                                <div class="form-group-compact" style="flex: 1;">
+                                    <label for="participantCount">Aantal deelnemers *</label>
+                                    <input type="number" id="participantCount" class="form-control-compact" style="width: 100%;" min="1" max="100" value="10" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row" style="gap: 1rem;">
+                                <div class="form-group-compact" style="flex: 1;">
+                                    <label for="requestedDate">Gewenste datum (optioneel)</label>
+                                    <input type="date" id="requestedDate" class="form-control-compact" style="width: 100%;">
+                                </div>
+                                <div class="form-group-compact" style="flex: 1;">
+                                    <label for="requestedTime">Gewenst dagdeel</label>
+                                    <select id="requestedTime" class="form-control-compact" style="width: 100%;">
+                                        <option value="">Nader te bepalen</option>
+                                        <option value="ochtend">Ochtend</option>
+                                        <option value="middag">Middag</option>
+                                        <option value="avond">Avond</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group-compact">
+                                <label for="remarks">Specifieke wensen (optioneel)</label>
+                                <textarea id="remarks" class="form-control-compact" rows="3" style="width: 100%; resize: vertical;" placeholder="Dieetwensen, toegankelijkheid, etc."></textarea>
+                            </div>
+
+                            <label class="custom-checkbox" style="margin-top: 1.5rem; margin-bottom: 1.5rem; display: block;">
+                                <input type="checkbox" required>
+                                <span class="checkmark" style="top: 0px;"></span>
+                                <span class="checkbox-label" style="font-size: 0.9rem; line-height: 1.4; display: block; color: var(--color-text-light);">Dit is een aanvraag. Ik begrijp dat de definitieve bevestiging en facturatie per e-mail worden afgestemd.</span>
+                            </label>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;">Aanvraag Verzenden</button>
+                        </form>
+                    </div>
+                    
+                    <!-- States -->
+                    <div id="booking-loading" class="text-center" style="display: none; padding: 4rem 0;">
+                        <div class="spinner" style="margin: 0 auto; width: 40px; height: 40px; border: 4px solid rgba(0,0,0,0.1); border-left-color: var(--color-accent); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                        <p style="margin-top: 1.5rem; font-size: 1rem; color: var(--color-text-light);">Bezig met verzenden...</p>
+                    </div>
+                    
+                    <div id="booking-success" class="text-center" style="display: none; padding: 3rem 0;">
+                        <div style="color: #6F8F72; font-size: 4rem; margin-bottom: 1.5rem;">✓</div>
+                        <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--color-text);">Aanvraag succesvol!</h3>
+                        <p style="font-size: 1rem; color: var(--color-text-light); line-height: 1.6;">Bedankt voor je aanvraag. We nemen binnen drie werkdagen contact op om de details rustig met je af te stemmen.</p>
+                        <a href="index.html" class="btn btn-secondary" style="margin-top: 1.5rem; padding: 12px 28px; font-size: 1rem; border-color: var(--color-accent); color: var(--color-accent);">Terug naar home</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Kleine individuele optie -->
+    <div class="text-center" style="padding-bottom: 80px;">
+        <p style="font-size: 1rem; color: var(--color-text-light);">Ben je zorgmedewerker zonder team? <a href="mailto:hallo@rustindestad.nl?subject=Individuele%20Interesse" style="font-weight: 500; text-decoration: underline; color: var(--color-accent);">Meld individuele interesse.</a></p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="assets/images/logo.png" alt="Rust in de Stad Logo" class="footer-logo" onerror="this.onerror=null; this.src=''; this.alt='Rust in de Stad';">
+                <p>Een moment van rust en overzicht, speciaal ontworpen voor zorgmedewerkers in de historische binnenstad van Amsterdam.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigatie</h4>
+                <ul>
+                    <li><a href="index.html#info">Info</a></li>
+                    <li><a href="index.html#route">Route</a></li>
+                    <li><a href="boeken.html">Aanvragen</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Mini script for the compact form
+        const participantInput = document.getElementById('participantCount');
+        const dynamicPrice = document.getElementById('sidebar-dynamic-price');
+        if (participantInput && dynamicPrice) {
+            participantInput.addEventListener('input', (e) => {
+                const count = parseInt(e.target.value) || 0;
+                const total = count * 25;
+                dynamicPrice.innerHTML = `Verwacht: ${count} x € 25 = € ${total.toFixed(2).replace('.', ',')}`;
+            });
+        }
+        
+        const form = document.getElementById('b2b-booking-form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const container = document.getElementById('booking-form-container');
+                const loading = document.getElementById('booking-loading');
+                const success = document.getElementById('booking-success');
+                
+                gsap.to(container, { opacity: 0, height: 0, duration: 0.3, onComplete: () => {
+                    container.style.display = 'none';
+                    loading.style.display = 'block';
+                    gsap.fromTo(loading, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+                    
+                    setTimeout(() => {
+                        gsap.to(loading, { opacity: 0, duration: 0.3, onComplete: () => {
+                            loading.style.display = 'none';
+                            success.style.display = 'block';
+                            gsap.fromTo(success, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 });
+                        }});
+                    }, 1500);
+                }});
+            });
+        }
+    </script>
+</body>
+</html>

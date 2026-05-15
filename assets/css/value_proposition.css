@@ -1,0 +1,274 @@
+/* value_proposition.css - Premium Canvas Styling */
+:root {
+    --vpc-accent: #1C3B5E;
+    --vpc-accent-light: #2A5282;
+    --vpc-bg: #EAEFF2;
+    --vpc-white: #FFFFFF;
+    --vpc-text: #2C3E2E;
+    --vpc-text-muted: #596D5C;
+    
+    --vpc-gain: #5BC0EB; /* Light blue/cyan for positive aspects */
+    --vpc-job: #FFC107; /* Yellow layout accents representing core */
+    --vpc-pain: #E76F51; /* Calming red/orange for pains that need relief */
+}
+
+body.vpc-body {
+    background-color: var(--vpc-bg);
+    min-height: 100vh;
+    padding: 3rem;
+    font-family: var(--font-sans);
+    color: var(--vpc-text);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.vpc-header {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.vpc-header-content {
+    background-color: var(--vpc-accent);
+    color: var(--vpc-white);
+    border-radius: 16px;
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(28, 59, 94, 0.15);
+}
+
+.header-titles h1 {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--vpc-white);
+}
+
+.header-titles .subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    color: var(--vpc-gain);
+    margin: 0;
+}
+
+.vpc-logo {
+    width: 120px;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+}
+
+/* Container */
+.vpc-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 1rem;
+    flex: 1;
+}
+
+/* Box Common */
+.vpc-box {
+    flex: 1;
+    background-color: var(--vpc-white);
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+    padding: 2.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.vpc-title-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--vpc-bg);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.vpc-title-bar h2 {
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.vpc-title-bar span {
+    font-size: 0.9rem;
+    color: var(--vpc-text-muted);
+    background-color: var(--vpc-bg);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.square-theme h2 { color: var(--vpc-accent); }
+.circle-theme h2 { color: var(--vpc-accent); }
+
+/* Canvas Shapes */
+.vpc-canvas-square,
+.vpc-canvas-circle {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* The subtle background shapes representing the canvas */
+.vpc-canvas-square::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 3px dashed rgba(28, 59, 94, 0.1);
+    border-radius: 12px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.vpc-canvas-circle::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%; height: 95%; /* Ellipse fitting the space */
+    border: 3px dashed rgba(28, 59, 94, 0.1);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Sections */
+.canvas-section {
+    position: relative;
+    z-index: 1;
+    background-color: var(--vpc-white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin: 1rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    border-top: 4px solid var(--vpc-accent);
+}
+
+.vpc-gain-creators, .vpc-gains { border-color: var(--vpc-gain); }
+.vpc-pain-relievers, .vpc-pains { border-color: var(--vpc-pain); }
+.vpc-products, .vpc-customer-jobs { border-color: var(--vpc-job); }
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--vpc-accent);
+}
+
+/* Layout logic inside canvas */
+.canvas-middle-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Products on left */
+    position: relative;
+}
+
+.canvas-middle-row.reversed {
+    justify-content: flex-end; /* Jobs on right */
+}
+
+/* Items */
+.vpc-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+}
+
+.vpc-items-grid.cols-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.vpc-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.vpc-item {
+    background-color: var(--vpc-bg);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+}
+
+.vpc-gain-creators .vpc-item, .vpc-gains .vpc-item { border-left-color: var(--vpc-gain); }
+.vpc-pain-relievers .vpc-item, .vpc-pains .vpc-item { border-left-color: var(--vpc-pain); }
+.vpc-products .vpc-item, .vpc-customer-jobs .vpc-item { border-left-color: var(--vpc-job); }
+
+.vpc-item.highlighted {
+    background-color: var(--vpc-accent);
+    color: var(--vpc-white);
+    border-left: none;
+}
+.vpc-item.highlighted h4, .vpc-item.highlighted p {
+    color: var(--vpc-white);
+}
+
+.vpc-item h4 {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--vpc-accent);
+}
+
+.vpc-item p {
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.4;
+    color: var(--vpc-text-muted);
+}
+
+.vpc-item em {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--vpc-accent-light);
+    font-weight: 500;
+}
+
+.full-width-col {
+    grid-column: 1 / -1;
+}
+
+/* Connectors */
+.vpc-connector {
+    margin-left: 1rem;
+    font-size: 2rem;
+    color: rgba(28, 59, 94, 0.2);
+}
+
+.vpc-main-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+}
+
+.vpc-footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--vpc-text-muted);
+}
+
+/* Responsive tweaks */
+@media (max-width: 1400px) {
+    .vpc-container { flex-direction: column; gap: 3rem; }
+    .vpc-main-connector { transform: rotate(90deg); margin: 1rem 0; }
+    .canvas-middle-row { justify-content: center; }
+    .vpc-canvas-square::before { bottom: auto; height: 100%; }
+    .vpc-canvas-circle::before { width: 100%; height: 100%; }
+}

@@ -1,0 +1,379 @@
+/* persona.css - Specifieke styling voor de Persona A4 weergave */
+:root {
+    --persona-accent: #1C3B5E; /* Dark blue matching project */
+    --persona-accent-hover: #112A46;
+    --persona-cyan: #5BC0EB;
+    --persona-yellow: #FFC107;
+    --persona-grey: #A3B1B6;
+    --persona-grey-light: #E9ECEF;
+    --persona-text: #2C3E2E;
+    --persona-bg: #FAF9F6;
+}
+
+body.persona-body {
+    background-color: #E2E8ED;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    font-family: var(--font-sans);
+}
+
+.persona-container {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    background-color: var(--color-white);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    min-height: 800px;
+    margin: 2rem 0;
+}
+
+/* Sidebar (Left) */
+.persona-sidebar {
+    width: 33%;
+    background-color: var(--persona-bg);
+    position: relative;
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid rgba(0,0,0,0.05);
+}
+
+.sidebar-top-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background-color: var(--persona-accent);
+    z-index: 1;
+}
+
+.persona-image-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 10px solid var(--color-white);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    margin-top: 1rem;
+    background-color: var(--persona-grey-light);
+}
+
+.persona-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.persona-tags {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tag {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.tag-accent { color: var(--persona-accent); background-color: rgba(28, 59, 94, 0.1); }
+.tag-light { color: var(--persona-cyan); background-color: rgba(91, 192, 235, 0.1); }
+.tag-yellow { color: #D49A00; background-color: rgba(255, 193, 7, 0.2); }
+
+.persona-bio {
+    width: 100%;
+    background-color: var(--persona-grey-light);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.bio-title {
+    font-size: 1.1rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--persona-accent);
+}
+
+.persona-bio p {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+}
+.persona-bio p:last-child { margin-bottom: 0; }
+
+.persona-sidebar-logo {
+    margin-top: auto;
+    width: 140px;
+    filter: brightness(0) invert(0.2);
+    opacity: 0.8;
+}
+
+/* Main Content (Right) */
+.persona-main {
+    width: 67%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.persona-header {
+    background-color: var(--persona-accent);
+    color: var(--color-white);
+    position: relative;
+}
+
+.header-content {
+    display: flex;
+    padding: 3.5rem 3.5rem 2rem;
+    gap: 2rem;
+}
+
+.header-identity {
+    flex: 1;
+}
+
+.header-identity h1 {
+    font-size: 3rem;
+    color: var(--color-white);
+    margin-bottom: 0.25rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--persona-cyan);
+    margin-bottom: 1.5rem;
+    font-family: var(--font-sans);
+    font-weight: 400;
+}
+
+.demographics-list {
+    list-style: none;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.demographics-list li {
+    margin-bottom: 0.4rem;
+}
+
+.demographics-list strong {
+    font-weight: 500;
+    margin-right: 5px;
+    color: var(--persona-cyan);
+}
+
+.header-quote {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 1px solid rgba(255,255,255,0.2);
+    padding-left: 2rem;
+}
+
+.quote-text {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--color-white);
+    opacity: 0.95;
+    margin-bottom: 1rem;
+}
+
+.quote-aha-moment {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+    background-color: rgba(0,0,0,0.15);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 0;
+}
+
+/* Ribbon */
+.color-ribbon {
+    height: 12px;
+    display: flex;
+}
+.ribbon-blue { flex: 2; background-color: var(--persona-cyan); }
+.ribbon-cyan { flex: 1; background-color: var(--persona-yellow); }
+.ribbon-grey { flex: 3; background-color: var(--persona-grey); }
+
+/* Quadrants */
+.persona-quadrants {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 3rem;
+    padding: 2.5rem 3.5rem;
+}
+
+.quadrant {
+    display: flex;
+    flex-direction: column;
+}
+
+.quadrant-title-wrapper {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 1.25rem;
+    align-self: flex-start;
+}
+
+.quadrant-title-wrapper.blue { background-color: var(--persona-accent); color: white; }
+.quadrant-title-wrapper.cyan { background-color: var(--persona-cyan); color: white; }
+.quadrant-title-wrapper.grey { background-color: var(--persona-grey); color: white; }
+.quadrant-title-wrapper.yellow { background-color: var(--persona-yellow); color: #333; }
+
+.quadrant-title-wrapper h3 {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: inherit;
+}
+
+/* Bar Charts */
+.bar-chart-item {
+    margin-bottom: 1.2rem;
+}
+
+.bar-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    color: var(--color-text);
+}
+
+.bar-track {
+    width: 100%;
+    height: 8px;
+    background-color: var(--persona-grey-light);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+.bar-fill.cyan { background-color: var(--persona-cyan); }
+.bar-fill.yellow { background-color: var(--persona-yellow); }
+.bar-fill.blue { background-color: var(--persona-accent); }
+.bar-fill.grey { background-color: var(--persona-grey); }
+
+/* Sliders */
+.slider-item {
+    margin-bottom: 1.5rem;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    color: var(--color-text);
+}
+
+.slider-track {
+    width: 100%;
+    height: 4px;
+    background-color: var(--persona-grey-light);
+    position: relative;
+    border-radius: 2px;
+    margin-bottom: 0.3rem;
+}
+
+.slider-track::before, .slider-track::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--persona-grey);
+}
+.slider-track::after { right: 0; }
+
+.slider-dot {
+    position: absolute;
+    top: -5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.8);
+    z-index: 2;
+}
+
+.slider-dot.yellow { background-color: var(--persona-yellow); }
+.slider-dot.blue { background-color: var(--persona-accent); }
+.slider-dot.cyan { background-color: var(--persona-cyan); }
+
+.slider-subtext {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    font-style: italic;
+}
+
+/* Frustrations */
+.frustration-list {
+    list-style: none;
+    padding: 0;
+}
+
+.frustration-list li {
+    position: relative;
+    padding-left: 1rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--color-text);
+}
+
+.frustration-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--persona-cyan);
+    font-size: 1.2rem;
+    top: -2px;
+}
+
+.frustration-list strong {
+    color: var(--persona-accent);
+}
+
+/* Responsive constraints just to ensure it looks okay on smaller monitors */
+@media (max-width: 1024px) {
+    .persona-container {
+        flex-direction: column;
+        aspect-ratio: auto;
+    }
+    .persona-sidebar { width: 100%; padding-top: 4rem; }
+    .persona-main { width: 100%; }
+    .header-content { flex-direction: column; }
+    .header-quote { border-left: none; border-top: 1px solid rgba(255,255,255,0.2); padding-left: 0; padding-top: 2rem; }
+    .persona-quadrants { grid-template-columns: 1fr; }
+}

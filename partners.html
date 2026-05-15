@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust in de Stad | Meervoudige Waardecreatie Partners</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .partner-detail-card {
+            background: var(--color-white);
+            border-radius: var(--radius-large);
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+            border-left: 4px solid var(--color-accent);
+        }
+        .partner-detail-img {
+            flex: 0 0 200px;
+            text-align: center;
+        }
+        .partner-detail-img img {
+            max-width: 100%;
+            height: auto;
+            max-height: 120px;
+            object-fit: contain;
+        }
+        .partner-detail-content {
+            flex: 1;
+        }
+        .partner-detail-content h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+        .partner-value-type {
+            display: inline-block;
+            background-color: var(--color-bg-alt);
+            color: var(--color-accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        .partner-detail-content h4 {
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .partner-detail-content p {
+            line-height: 1.7;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 768px) {
+            .partner-detail-card {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 2rem;
+            }
+            .partner-detail-img {
+                flex: none;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="booking-page"> <!-- Using booking-page class for clean white background -->
+
+    <!-- Navigation -->
+    <header class="navbar scrolled">
+        <div class="nav-container container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="Rust in de Stad Logo" class="nav-logo" onerror="this.onerror=null; this.src=''; this.alt='Rust in de Stad'; this.className='logo-text fallback';">
+            </a>
+            <div class="nav-links">
+                <a href="index.html#info">Over de Tour</a>
+                <a href="index.html#route">De Route</a>
+                <a href="boeken.html">Aanvragen</a>
+                <a href="partners.html" class="active">Partners</a>
+                <a href="index.html#faq">FAQ</a>
+                <button id="theme-toggle" class="btn-theme" aria-label="Schakel Nachtmodus in" title="Dag/Nacht Modus">🌓</button>
+            </div>
+            <button class="menu-toggle" aria-label="Menu openen">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu">
+        <div class="mobile-nav-links">
+            <a href="index.html#info">Over de Tour</a>
+            <a href="index.html#route">De Route</a>
+            <a href="boeken.html">Aanvragen</a>
+            <a href="partners.html" class="active">Partners</a>
+            <a href="index.html#faq">FAQ</a>
+            <button id="theme-toggle-mobile" class="btn-theme" aria-label="Schakel Nachtmodus in" title="Dag/Nacht Modus">🌓 Nachtmodus</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="booking-hero-simple" style="padding: 150px 0 60px 0; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 2.8rem; margin-bottom: 1rem; color: var(--color-text);">Onze Partners & Waardecreatie</h1>
+            <p style="color: var(--color-text-light); max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6;">
+                Rust in de Stad is geen opzichzelfstaande tour, maar een ecosysteem. Door samen te werken met strategische partners creëren we meervoudige waarde op maatschappelijk, conceptueel, lokaal en cultureel niveau. Ontdek hier de specifieke bijdrage van onze partners.
+            </p>
+        </div>
+    </header>
+
+    <!-- Partners Content -->
+    <section style="padding-bottom: 80px;">
+        <div class="container" style="max-width: 1000px;">
+
+            <!-- OLVG -->
+            <div class="partner-detail-card reveal">
+                <div class="partner-detail-img">
+                    <img src="assets/images/partner-olvg.png" alt="OLVG Ziekenhuis">
+                </div>
+                <div class="partner-detail-content">
+                    <h3>OLVG Ziekenhuis</h3>
+                    <div class="partner-value-type">Maatschappelijke Waarde & Doelgroep</div>
+                    <p><strong>Aansluiting concept:</strong> Als hét stadsziekenhuis van Amsterdam is het OLVG de perfecte strategische partner. Zij dragen direct de primaire doelgroep aan (hun eigen medewerkers) en faciliteren de tour als onderdeel van hun HR- en welzijnsbeleid.</p>
+                    <p><strong>Waardecreatie:</strong> De samenwerking levert maatschappelijke waarde door te investeren in de mentale vitaliteit van zorgpersoneel. Dit verlaagt de kans op burn-outs en ziekteverzuim. Het OLVG toont hiermee goed werkgeverschap, terwijl de deelnemers daadwerkelijk een moment van herstel ervaren.</p>
+                </div>
+            </div>
+
+            <!-- Centrum voor Mindfulness -->
+            <div class="partner-detail-card reveal delay-1">
+                <div class="partner-detail-img">
+                    <img src="assets/images/cwm-logo.png" alt="Centrum voor Mindfulness Amsterdam">
+                </div>
+                <div class="partner-detail-content">
+                    <h3>Centrum voor Mindfulness</h3>
+                    <div class="partner-value-type">Kwalitatieve & Psychologische Waarde</div>
+                    <p><strong>Aansluiting concept:</strong> Het einde van de wandeling vormt het absolute rustpunt in het Westerpark. Om dit moment impactvol en professioneel te maken, levert het Centrum voor Mindfulness de inhoudelijke expertise.</p>
+                    <p><strong>Waardecreatie:</strong> Zij borgen de psychologische kwaliteit van de tour. Door wetenschappelijk onderbouwde ademhalings- en aardingsoefeningen aan te dragen, stijgt de tour uit boven een simpele "wandeling". Het biedt diepe ontspanning, en deelnemers leren technieken die ze ook tijdens hun werkdiensten kunnen toepassen.</p>
+                </div>
+            </div>
+
+            <!-- Amsterdam 750 -->
+            <div class="partner-detail-card reveal delay-2">
+                <div class="partner-detail-img">
+                    <img src="assets/images/partner-amsterdam750.png" alt="Amsterdam 750">
+                </div>
+                <div class="partner-detail-content">
+                    <h3>Stichting Amsterdam 750</h3>
+                    <div class="partner-value-type">Culturele & Financiële Waarde</div>
+                    <p><strong>Aansluiting concept:</strong> De stad Amsterdam is de drager van het verhaal. Waar de stad vroeger rustpunten kende (zoals het Begijnhof of de vele kloosters), zoekt de huidige inwoner die nog steeds. Amsterdam 750 vormt de overkoepelende context.</p>
+                    <p><strong>Waardecreatie:</strong> Naast een financiële subsidiëring zorgt Amsterdam 750 voor immense culturele verbinding. Het plaatst het welzijn van de hedendaagse zorgmedewerker in een historisch, 750-jarig perspectief van zorgen voor de stad. Het is een viering van toewijding aan Amsterdam.</p>
+                </div>
+            </div>
+
+            <!-- Dille & Kamille -->
+            <div class="partner-detail-card reveal delay-3">
+                <div class="partner-detail-img">
+                    <img src="assets/images/partner-dille-kamille.png" alt="Dille & Kamille">
+                </div>
+                <div class="partner-detail-content">
+                    <h3>Dille & Kamille</h3>
+                    <div class="partner-value-type">Conceptuele & Fysieke Waarde</div>
+                    <p><strong>Aansluiting concept:</strong> Dille & Kamille staat symbool voor natuurlijke eenvoud, vertraging ("slow living") en aandacht voor het moment. Dit sluit naadloos aan bij het thema 'Rust in de Stad'.</p>
+                    <p><strong>Waardecreatie:</strong> Dille & Kamille treedt op als productsponsor. Door aan het einde van de tour een zorgvuldig samengesteld geschenkpakket aan te bieden, transformeren we een vluchtige ervaring in een tastbare herinnering. Zorgmedewerkers nemen de rust fysiek mee naar huis.</p>
+                </div>
+            </div>
+
+            <!-- Café 't Papeneiland -->
+            <div class="partner-detail-card reveal delay-4">
+                <div class="partner-detail-img">
+                    <img src="assets/images/papeneiland-logo2.png" alt="Café 't Papeneiland" class="filter-photo">
+                </div>
+                <div class="partner-detail-content">
+                    <h3>Café 't Papeneiland</h3>
+                    <div class="partner-value-type">Lokale & Sociale Waarde</div>
+                    <p><strong>Aansluiting concept:</strong> Halverwege de route in de Jordaan stappen we dit iconische, 400 jaar oude café binnen. Het biedt een letterlijk warm rustmoment onderweg.</p>
+                    <p><strong>Waardecreatie:</strong> Waar de rest van de tour focust op introspectie en wandelen, biedt 't Papeneiland sociale cohesie. Het faciliteert verbinding tussen de collega's onder het genot van echte Amsterdamse gastvrijheid en appeltaart. Tevens stimuleren we hiermee de authentieke lokale horeca-ondernemer.</p>
+                </div>
+            </div>
+
+            <div class="text-center" style="margin-top: 4rem;">
+                <a href="index.html" class="btn btn-primary" style="padding: 12px 30px;">Terug naar Home</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="assets/images/logo.png" alt="Rust in de Stad Logo" class="footer-logo" onerror="this.onerror=null; this.src=''; this.alt='Rust in de Stad';">
+                <p>Een moment van rust en overzicht, speciaal ontworpen voor zorgmedewerkers in de historische binnenstad van Amsterdam.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigatie</h4>
+                <ul>
+                    <li><a href="index.html#info">Info</a></li>
+                    <li><a href="index.html#route">Route</a></li>
+                    <li><a href="boeken.html">Aanvragen</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

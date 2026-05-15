@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Rust in de Stad | Tour voor zorgmedewerkers in Amsterdam</title>
+    <meta name="description" content="Rust in de Stad is een rustige, betekenisvolle wandeling door Amsterdam Centrum en de Jordaan, speciaal ontworpen voor zorgmedewerkers om te ontspannen en op te laden.">
+    <meta name="keywords" content="rust in Amsterdam, tour voor zorgmedewerkers Amsterdam, rustige wandeling Amsterdam, Amsterdam 750 tour, mindfulness wandeling Amsterdam">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Rust in de Stad | Tour voor zorgmedewerkers in Amsterdam">
+    <meta property="og:description" content="Een rustige wandeling door Amsterdam Centrum en de Jordaan, speciaal voor zorgmedewerkers. Ontdek de rust in de stad.">
+    <meta property="og:image" content="assets/images/hero-canal.png">
+    <meta property="og:url" content="https://www.rustindestad.nl">
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristTrip",
+      "name": "Rust in de Stad Wandeltour",
+      "description": "Een rustige wandeling door verborgen plekken van Amsterdam, speciaal voor zorgmedewerkers.",
+      "touristType": "Healthcare Workers",
+      "itinerary": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Rokin"},
+          {"@type": "ListItem", "position": 2, "name": "Begijnhof"},
+          {"@type": "ListItem", "position": 3, "name": "Hartenstraat"},
+          {"@type": "ListItem", "position": 4, "name": "Runstraat"},
+          {"@type": "ListItem", "position": 5, "name": "Leliegracht"},
+          {"@type": "ListItem", "position": 6, "name": "Westerkerk"},
+          {"@type": "ListItem", "position": 7, "name": "Café ’t Papeneiland"},
+          {"@type": "ListItem", "position": 8, "name": "Haarlemmerstraat"},
+          {"@type": "ListItem", "position": 9, "name": "Westerpark"}
+        ]
+      }
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- MapLibre CSS -->
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <header class="navbar">
+        <div class="nav-container container">
+            <a href="#home" class="logo">
+                <img src="assets/images/logo.png" alt="Rust in de Stad Logo" class="nav-logo" onerror="this.onerror=null; this.src=''; this.alt='Rust in de Stad'; this.className='logo-text fallback';">
+            </a>
+            <div class="nav-links">
+                <a href="#info">Over de Tour</a>
+                <a href="map.html">De Route</a>
+                <a href="boeken.html">Aanvragen</a>
+                <a href="#partners">Partners</a>
+                <a href="#faq">FAQ</a>
+                <button id="theme-toggle" class="btn-theme" aria-label="Schakel Nachtmodus in" title="Dag/Nacht Modus">🌓</button>
+            </div><button class="menu-toggle" aria-label="Menu openen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu">
+        <div class="mobile-nav-links">
+            <a href="#info">Over de Tour</a>
+            <a href="map.html">De Route</a>
+            <a href="boeken.html">Aanvragen</a>
+            <a href="#partners">Partners</a>
+            <a href="#faq">FAQ</a>
+            <button id="theme-toggle-mobile" class="btn-theme" aria-label="Schakel Nachtmodus in" title="Dag/Nacht Modus">🌓 Nachtmodus</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <video class="hero-bg" autoplay loop muted playsinline>
+            <source src="assets/videos/hero-bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content reveal">
+            <h1>Geef jouw Zorgteam Rust in de Stad</h1>
+            <h2>Een ontspannende wandeltour om op te laden in hartje Amsterdam</h2>
+            <p>De werkdruk in de zorg is hoog. Als onderdeel van Amsterdam 750 bieden wij een prikkelarme, begeleide stadstour door historische oases van rust. Speciaal ontworpen door en voor de stad, om zorgpersoneel te bedanken en te laten ontspannen.</p>
+            <div class="hero-buttons">
+                <a href="boeken.html" class="btn btn-primary">Vraag een tour aan</a>
+                <a href="#route" class="btn btn-secondary">Ontdek de Route</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="info" class="section info-section">
+        <div class="container">
+            <div class="info-intro reveal">
+                <h2 class="section-title">Hoe vinden Amsterdammers al 750 jaar rust in een steeds drukkere stad?</h2>
+                <p>Amsterdam is in 750 jaar uitgegroeid tot een bruisende, prikkelrijke stad, maar mensen hebben altijd gezocht naar de stille plekken erbinnen. Deze tour neemt je mee naar die plekken.</p>
+                <p>Zorgmedewerkers ervaren vaak een hoge werkdruk, onregelmatige diensten en mentale belasting. Daarom is deze tour ontworpen als een korte, vredige en betekenisvolle ervaring om even op adem te komen in eigen stad.</p>
+            </div>
+
+            <!-- Nieuwe Verhaallijn Sectie -->
+            <div class="story-section card reveal delay-1" style="background-color: var(--color-white); margin-bottom: 4rem; padding: 3rem; border-left: 4px solid var(--color-accent);">
+                <h3 style="color: var(--color-accent); font-size: 1.6rem; margin-bottom: 1rem; font-family: var(--font-serif);">Het Verhaal: Van Hectiek naar Stilte</h3>
+                <p style="font-size: 1.05rem; line-height: 1.7; color: var(--color-text);">
+                    Tijdens deze tour draait het niet om droge historische jaartallen, maar om de <strong>beleving van rust</strong>. Amsterdam is in 750 jaar uitgegroeid tot een bruisende, prikkelrijke stad. Maar hoe en waar vonden Amsterdammers vroeger hun stilte?
+                </p>
+                <p style="font-size: 1.05rem; line-height: 1.7; color: var(--color-text); margin-bottom: 0;">
+                    We starten bewust midden in de hectiek van het Rokin. Vanaf daar wandelen we letterlijk de rust tegemoet. We gidsen de deelnemers langs verborgen hofjes zoals het Begijnhof, over stille grachten in de Jordaan, en we vertellen verhalen over historische oases van rust in de stad. De wandeling is een fysieke metafoor: we laten de werkdruk achter ons, verlagen het tempo, en eindigen met een begeleide mindfulness-oefening in het groen van het Westerpark. <em>Een reis van het drukke hoofd, naar het rustige lichaam.</em>
+                </p>
+            </div>
+            
+            <div class="highlight-cards">
+                <div class="card reveal delay-1">
+                    <div class="card-icon">🌿</div>
+                    <h3>Rustige verborgen plekken</h3>
+                    <p>Ontdek stille straatjes en historische hofjes weg van de drukte.</p>
+                </div>
+                <div class="card reveal delay-2">
+                    <div class="card-icon">👥</div>
+                    <h3>Kleine groep</h3>
+                    <p>Max. 10 personen voor een intieme en persoonlijke ervaring.</p>
+                </div>
+                <div class="card reveal delay-3">
+                    <div class="card-icon">☕</div>
+                    <h3>Koffiepauze</h3>
+                    <p>Een warm moment bij een klassiek lokaal café.</p>
+                </div>
+                <div class="card reveal delay-4">
+                    <div class="card-icon">🧘‍♀️</div>
+                    <h3>Mindfulness afsluiting</h3>
+                    <p>Een kort integratiemoment om echt tot rust te komen in het groen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rustkompas Section -->
+    <section id="rustkompas" class="section rustkompas-section" style="background-color: var(--color-bg-alt); border-top: 1px solid rgba(0,0,0,0.05);">
+        <div class="container">
+            <div class="row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4rem;">
+                <div class="col-md-6 reveal" style="flex: 1; min-width: 300px;">
+                    <h2 class="section-title">Het Rustkompas</h2>
+                    <p>Aan het begin van de tour ontvangt iedere deelnemer een persoonlijk Rustkompas: een klein gevouwen boekje dat dient als routekaart, reflectiemoment en tastbare herinnering aan de ervaring.</p>
+                    <p>Tijdens de wandeling staat bij iedere stop één rustsleutel centraal, zoals stilte, verbinding of herstel. Deelnemers krijgen een korte vraag, kleine observatie of rustig moment om bewust stil te staan bij de stad én zichzelf.</p>
+                    <p>Het Rustkompas bevat ruimte voor woorden, gedachten of kleine notities die onderweg worden verzameld. Zo groeit het boekje stap voor stap uit tot een persoonlijke route van drukte naar rust.</p>
+                    <p>Geen schermen, competitie of prestatiedruk — maar aandacht, vertraging en bewust beleven.</p>
+                    <p>Aan het einde van de tour nemen deelnemers hun ingevulde Rustkompas mee naar huis als blijvende herinnering aan hun ervaring door Amsterdam.</p>
+                    <button onclick="document.getElementById('rustkompas-modal').style.display='flex'" class="btn btn-primary" style="margin-top: 1.5rem;">Open Rustkompas</button>
+                </div>
+                <div class="col-md-6 reveal delay-1" style="flex: 1; min-width: 300px; text-align: center;">
+                    <img src="assets/images/rustkompas.png" alt="Rustkompas Boekje" style="max-width: 100%; border-radius: var(--radius-large); box-shadow: var(--shadow-medium); cursor: pointer;" onclick="document.getElementById('rustkompas-modal').style.display='flex'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rustkompas Modal -->
+    <div id="rustkompas-modal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); align-items: center; justify-content: center;" onclick="this.style.display='none'">
+        <span style="position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; font-weight: bold; cursor: pointer;">&times;</span>
+        <img src="assets/images/rustkompas.png" style="max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 4px; box-shadow: 0 0 20px rgba(0,0,0,0.5);" alt="Rustkompas Volledig">
+    </div>
+
+    <!-- Route Section -->
+    <section id="route" class="section route-section bg-light">
+        <div class="container">
+            <div class="section-header reveal text-center" style="max-width: 800px; margin: 0 auto 4rem auto;">
+                <h2 class="section-title">De Route</h2>
+                <p>Een betekenisvolle wandeling die aanvoelt als één verbonden verhaal van rust, balans en reflectie.</p>
+            </div>
+
+            <div class="route-planner-layout">
+                <div class="route-timeline">
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card flex-row">
+                        <div class="route-img-wrapper" title="Klik voor info & kaart" tabindex="0"
+                            data-title="M-net Rokin" 
+                            data-desc="Startpunt in de drukke stad Amsterdam. Hier laten we de hectiek achter ons en focussen we op het water." 
+                            data-img="assets/images/rokin-metro.png" 
+                            data-map="https://maps.google.com/maps?q=Rokin+metrostation+Amsterdam&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                            <img src="assets/images/rokin-metro.png" alt="Rokin" loading="lazy" class="route-img tooltipable">
+                        </div>
+                        <div>
+                            <h3>1. Rokin</h3>
+                            <p>Het drukke beginpunt waar we de hectiek van de stad achter ons laten en ons richten op de rust van het water.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card flex-row">
+                        <div class="route-img-wrapper" title="Klik voor info & kaart" tabindex="0"
+                            data-title="Begijnhof" 
+                            data-desc="Een stil, historisch hofje midden in de stad waar al eeuwenlang stilte wordt bewaard. We observeren aandachtig de kalmte in dit besloten hofje." 
+                            data-img="assets/images/begijnhof.png" 
+                            data-map="https://maps.google.com/maps?q=Begijnhof+Amsterdam&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                            <img src="assets/images/begijnhof.png" alt="Begijnhof" loading="lazy" class="route-img tooltipable">
+                        </div>
+                        <div>
+                            <h3>2. Begijnhof</h3>
+                            <p>Een stil, historisch hofje midden in de stad waar al eeuwenlang stilte wordt bewaard.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card flex-row">
+                        <div class="route-img-wrapper" title="Klik voor info & kaart" tabindex="0">
+                            <img src="assets/images/hartenstraat.png" alt="Hartenstraat" loading="lazy" class="route-img tooltipable">
+                        </div>
+                        <div>
+                            <h3>3. Hartenstraat</h3>
+                            <p>Karakteristieke Negen Straatjes waar we details in de architectuur leren zien die je normaal voorbijloopt.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card flex-row">
+                        <div class="route-img-wrapper" title="Klik voor info & kaart" tabindex="0">
+                            <img src="assets/images/hartenstraat.png" alt="Runstraat" loading="lazy" class="route-img tooltipable">
+                        </div>
+                        <div>
+                            <h3>4. Runstraat</h3>
+                            <p>Een levendige straat vol sfeer en inspirerende etalages, waar we de zintuigen prikkelen.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card flex-row">
+                        <div class="route-img-wrapper" title="Klik voor info & kaart" tabindex="0"
+                            data-title="Leliegracht" 
+                            data-desc="Een uiterst kalme gracht waar het water klotst en de natuurlijke groei van de stad op harmonieuze wijze samenkomt met menselijke ingrepen." 
+                            data-img="assets/images/leliegracht.png" 
+                            data-map="https://maps.google.com/maps?q=Leliegracht+Amsterdam&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                            <img src="assets/images/leliegracht.png" alt="Leliegracht" loading="lazy" class="route-img tooltipable">
+                        </div>
+                        <div>
+                            <h3>5. Leliegracht</h3>
+                            <p>Een kalme gracht waar water en de groei van de stad op harmonieuze wijze samenkomen.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card flex-row">
+                        <div class="route-img-wrapper" title="Klik voor info & kaart" tabindex="0"
+                            data-title="Westerkerk" 
+                            data-desc="Een majestueus symbool van Amsterdam dat rust en ruimtelijk overzicht biedt. Even stilstaan bij de imposante architectuur in de Jordaan." 
+                            data-img="assets/images/westerkerk.png" 
+                            data-map="https://maps.google.com/maps?q=Westerkerk+Amsterdam&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                            <img src="assets/images/westerkerk.png" alt="Westerkerk" loading="lazy" class="route-img tooltipable">
+                        </div>
+                        <div>
+                            <h3>6. Westerkerk</h3>
+                            <p>Een symbool van Amsterdam dat rust en overzicht biedt over de Jordaan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card flex-row">
+                        <div class="route-img-wrapper" title="Klik voor info & kaart" tabindex="0"
+                            data-title="Café ’t Papeneiland" 
+                            data-desc="Een warme, gezellige en authentieke koffiepauze in een klassieke bruine kroeg die als een buurtige geborgenheid aanvoelt aan de Prinsengracht." 
+                            data-img="assets/images/papeneiland.png" 
+                            data-map="https://maps.google.com/maps?q=Cafe+'t+Papeneiland+Amsterdam&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                            <img src="assets/images/papeneiland.png" alt="Café ’t Papeneiland" loading="lazy" class="route-img tooltipable">
+                        </div>
+                        <div>
+                            <h3>7. Café ’t Papeneiland</h3>
+                            <p>Een warme koffiepauze in een klassieke, lokale bruine kroeg die geborgenheid biedt en verbinding maakt met de buurt.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card flex-row">
+                        <div class="route-img-wrapper" title="Klik voor info & kaart" tabindex="0"
+                            data-title="Haarlemmerstraat" 
+                            data-desc="Een dynamische maar plezierige mix van lokaal leven, winkeltjes en een ontspannen sfeer richting ons laatste groene stop." 
+                            data-img="assets/images/haarlemmerstraat.png" 
+                            data-map="https://maps.google.com/maps?q=Haarlemmerstraat+Amsterdam&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                            <img src="assets/images/haarlemmerstraat.png" alt="Haarlemmerstraat" loading="lazy" class="route-img tooltipable">
+                        </div>
+                        <div>
+                            <h3>8. Haarlemmerstraat</h3>
+                            <p>Een mix van lokaal leven en ontspannen sfeer richting ons eindpunt in het groen.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card flex-row">
+                        <div class="route-img-wrapper" title="Klik voor info & kaart" tabindex="0"
+                            data-title="Westerpark" 
+                            data-desc="Het ruime, groene eindpunt van de tour. Hier sluiten we af met een korte mindfulness oefening in de buitenklimaat om de loop te laten bezinken." 
+                            data-img="assets/images/westerpark.png" 
+                            data-map="https://maps.google.com/maps?q=Westerpark+Amsterdam&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                            <img src="assets/images/westerpark.png" alt="Westerpark" loading="lazy" class="route-img tooltipable">
+                        </div>
+                        <div>
+                            <h3>9. Westerpark</h3>
+                            <p>Het groene eindpunt van de tour. Hier doen we een korte mindfulness oefening om de ervaring te landen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End route-timeline -->
+            
+            <!-- Interactive Map Container (Sticky on Desktop) -->
+            <div class="interactive-map-wrapper reveal" style="position: sticky; top: 120px; align-self: start;">
+                <div id="route-map" style="width: 100%; height: 600px; border-radius: var(--radius-soft); overflow: hidden; border: 1px solid rgba(44,62,46,0.1); position: relative; z-index: 10; filter: grayscale(0.2) sepia(0.1) hue-rotate(180deg) saturate(0.6) brightness(1.05);"></div>
+                
+                <!-- Vanilla Info Card (Hidden by default) -->
+                <div id="map-info-card" style="display: none; position: absolute; bottom: 20px; left: 20px; width: calc(100% - 40px); max-width: 350px; background-color: var(--color-bg); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); flex-direction: column; overflow: hidden; z-index: 20;">
+                    <button id="close-map-card" aria-label="Sluiten" style="position: absolute; top: 10px; right: 10px; background: rgba(250, 249, 246, 0.8); border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 16px; font-weight: bold; color: var(--color-text); z-index: 21;">✕</button>
+                    <div style="width: 100%; height: 150px; overflow: hidden;">
+                        <img id="map-card-img" src="" alt="Locatie" style="width: 100%; height: 100%; object-fit: cover;" />
+                    </div>
+                    <div style="padding: 24px;">
+                        <span id="map-card-type" style="font-size: 10px; text-transform: uppercase; color: #6F8F72; font-weight: bold; letter-spacing: 1px; font-family: var(--font-sans);"></span>
+                        <h3 id="map-card-title" style="font-family: var(--font-serif); margin: 5px 0 10px 0; font-size: 22px; color: var(--color-text);"></h3>
+                        <p id="map-card-desc" style="font-family: var(--font-sans); font-size: 14px; line-height: 1.6; color: var(--color-text-light); margin: 0;"></p>
+                    </div>
+                </div>
+            </div>
+
+            </div> <!-- End route-planner-layout -->
+        </div>
+    </section>
+
+    <!-- Tickets Section (B2B CTA) -->
+    <section id="tickets" class="section tickets-section" style="background-color: var(--color-accent); color: var(--color-white); text-align: center;">
+        <div class="container">
+            <div class="section-header reveal" style="margin-left: auto; margin-right: auto;">
+                <h2 class="section-title" style="color: var(--color-white);">Boek een moment van rust</h2>
+                <p style="color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto 2rem auto; font-size: 1.1rem;">
+                    Rust in de Stad is speciaal ontwikkeld voor zorgmedewerkers en wordt primair geboekt via zorginstellingen en HR-afdelingen.
+                </p>
+                <a href="boeken.html" class="btn btn-secondary" style="background-color: var(--color-white); color: var(--color-accent); padding: 14px 32px; font-weight: 600;">Bekijk aanvraagmogelijkheden</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section id="partners" class="section partners-section bg-light">
+        <div class="container text-center">
+            <div class="section-header reveal text-center">
+                <h2 class="section-title">Onze Partners</h2>
+                <p>Samen maken we deze betekenisvolle ervaring mogelijk in de stad.</p>
+                <a href="partners.html" class="btn btn-secondary" style="margin-top: 1rem; margin-bottom: 2rem; display: inline-block; border-color: var(--color-accent); color: var(--color-accent);">Lees over onze Meervoudige Waardecreatie</a>
+            </div>
+
+            <div class="partners-grid reveal">
+                <!-- OLVG -->
+                <div class="partner-card card route-img-wrapper" title="Klik voor meer info" tabindex="0"
+                     data-title="OLVG Ziekenhuis"
+                     data-desc="Onze zorgpartner die de mentale vitaliteit en veerkracht van eigen medewerkers actief ondersteunt en stimuleert."
+                     data-img="assets/images/partner-olvg.png"
+                     data-map="">
+                    <img src="assets/images/partner-olvg.png" alt="OLVG Ziekenhuis Logo" loading="lazy" class="partner-logo">
+                    <h3>OLVG Ziekenhuis</h3>
+                    <p class="partner-role">Hoofdpartner Zorg</p>
+                </div>
+
+                <!-- Centrum voor Mindfullnes Amsterdam -->
+                <div class="partner-card card route-img-wrapper" title="Klik voor meer info" tabindex="0"
+                     data-title="Centrum voor Mindfullnes Amsterdam"
+                     data-desc="Begeleidt de ademhalings- en integratieoefeningen tijdens de afsluiting in het Westerpark voor rust in het hoofd."
+                     data-img="assets/images/cwm-logo.png"
+                     data-map="">
+                    <img src="assets/images/cwm-logo.png" alt="Centrum voor Mindfullnes Amsterdam Logo" loading="lazy" class="partner-logo">
+                    <h3>Centrum voor Mindfullnes Amsterdam</h3>
+                    <p class="partner-role">Welzijn & Balans</p>
+                </div>
+
+                <!-- Amsterdam 750 -->
+                <div class="partner-card card route-img-wrapper" title="Klik voor meer info" tabindex="0"
+                     data-title="Amsterdam 750"
+                     data-desc="Onderdeel van weerspiegelingen op 750 jaar stadsgeschiedenis en de tijdloze zoektocht naar verstilling in de stad."
+                     data-img="assets/images/partner-amsterdam750.png"
+                     data-map="">
+                    <img src="assets/images/partner-amsterdam750.png" alt="Amsterdam 750 Logo" loading="lazy" class="partner-logo">
+                    <h3>Amsterdam 750</h3>
+                    <p class="partner-role">Culturele verbinding</p>
+                </div>
+
+                <!-- Dille & Kamille -->
+                <div class="partner-card card route-img-wrapper" title="Klik voor meer info" tabindex="0"
+                     data-title="Dille & Kamille"
+                     data-desc="Biedt een betekenisvol reflectiemoment. Aan het einde van de tour ontvangen deelnemers een prachtig geschenkpakket van Dille & Kamille als tastbare herinnering aan hun moment van rust."
+                     data-img="assets/images/partner-dille-kamille.png"
+                     data-extra-img=""
+                     data-map="">
+                    <img src="assets/images/partner-dille-kamille.png" alt="Dille & Kamille Logo" loading="lazy" class="partner-logo">
+                    <h3>Dille & Kamille</h3>
+                    <p class="partner-role">Ontspanning & Geschenk</p>
+                </div>
+
+                <!-- Café 't Papeneiland -->
+                <div class="partner-card card route-img-wrapper" title="Klik voor meer info" tabindex="0"
+                     data-title="Café ’t Papeneiland"
+                     data-desc="De warme, veilige haven voor een huiselijke koffiepauze, waar we de authentieke Amsterdamse gezelligheid ervaren."
+                     data-img="assets/images/papeneiland.png"
+                     data-extra-img="assets/images/menu-kaart.jpg"
+                     data-map="https://maps.google.com/maps?q=Cafe+'t+Papeneiland+Amsterdam&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                    <img src="assets/images/papeneiland-logo2.png" alt="Café ’t Papeneiland" loading="lazy" class="partner-logo filter-photo">
+                    <h3>Café ’t Papeneiland</h3>
+                    <p class="partner-role">Lokale gastvrijheid</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section reviews-section bg-light">
+        <div class="container">
+            <div class="section-header reveal text-center">
+                <h2 class="section-title">Wat Deelnemers Zeggen</h2>
+                <p>Lees de prachtige ervaringen van degenen die je voorgingen tijdens deze rustgevende tour.</p>
+            </div>
+            
+            <div class="reviews-wrapper reveal">
+                <!-- HTML Tekst Reviews -->
+                <div class="reviews-grid">
+                    <div class="review-card card">
+                        <div class="review-stars">★★★★★</div>
+                        <h3>Zeker een bezoek waard!</h3>
+                        <p>"Uitstekend! Zeer ontroerend, zeer informatief. Geen wachtrijen als we vooraf online hadden geboekt. Ik zou zeggen een “must-do” als je in Amsterdam bent. We hebben hier iets meer dan een uur doorgebracht. Ik zou het iedereen aanraden!"</p>
+                        <div class="review-author">- TAS100, feb 2026</div>
+                    </div>
+                    <div class="review-card card">
+                        <div class="review-stars">★★★★★</div>
+                        <h3>Vriendelijk en deskundig</h3>
+                        <p>"De begeleiding was warm en ontzettend behulpzaam met veel geduld en vakkennis. De service was efficiënt en voelde zeer hoogwaardig aan. De sfeer in de stad was ontzettend uitnodigend en comfortabel."</p>
+                        <div class="review-author">- Ralph Edwards</div>
+                    </div>
+                    <div class="review-card card">
+                        <div class="review-stars">★★★★★</div>
+                        <h3>Echte toewijding</h3>
+                        <p>"Ik was enorm onder de indruk van de professionaliteit en toewijding van de gids. Er werd alles aan gedaan om te zorgen dat we een moment van volledige rust konden ervaren. Een geweldige afsluiting in de stad!"</p>
+                        <div class="review-author">- Kristin Watson</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section faq-section">
+        <div class="container">
+            <div class="section-header reveal text-center">
+                <h2 class="section-title">Veelgestelde Vragen</h2>
+            </div>
+            
+            <div class="faq-accordion reveal">
+                <div class="faq-item">
+                    <button class="faq-question">Voor wie is deze tour? <span class="icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>Deze tour is primair ontworpen voor zorgmedewerkers van 25 jaar en ouder die in Amsterdam wonen en werken. Het is voor iedereen die veel geeft in zijn of haar werk en behoefte heeft aan een zacht, betekenisvol moment in de eigen stadsomgeving.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Hoe lang duurt de tour? <span class="icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>De wandeling duurt ongeveer 3,5 uur. Dit is inclusief een rustige koffiepauze halverwege en een korte, geleide mindfulness afsluiting in het park.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Is de tour intensief? <span class="icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>Nee, we lopen in een ontspannen tempo met voldoende stopmomenten. Het gaat niet om de afstand, maar om het bewust en rustig ervaren van de stedelijke omgeving.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Wat is inbegrepen in de prijs? <span class="icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>De begeleiding door een gids, de verhalen over de stad en de architectuur, de koffie of thee naar keuze bij Café ’t Papeneiland, en de begeleide mindfulness oefening aan het eind van de route.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="assets/images/logo.png" alt="Rust in de Stad Logo" class="footer-logo" onerror="this.style.display='none'; document.getElementById('footer-fallback').style.display='block';">
+                <h3 id="footer-fallback" style="display: none;">Rust in de Stad</h3>
+                <p>Een moment van rust en overzicht, speciaal ontworpen voor zorgmedewerkers in de historische binnenstad van Amsterdam.</p>
+                <div class="amsterdam-750-note">
+                    <p>Onderdeel van Amsterdam 750 jaar.</p>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navigatie</h4>
+                <ul>
+                    <li><a href="#info">Info</a></li>
+                    <li><a href="#route">Route</a></li>
+                    <li><a href="boeken.html">Aanvragen</a></li>
+                    <li><a href="#partners">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>Vragen of samenwerken?</p>
+                <a href="mailto:hallo@rustindestad.nl" class="email-link">hallo@rustindestad.nl</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Rust in de Stad. Alle rechten voorbehouden.</p>
+        </div>
+    </footer>
+
+    <!-- Checkout Modal Simulatie -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content checkout-content text-center">
+            <div id="checkout-loading" class="checkout-state active">
+                <div class="spinner"></div>
+                <h3 style="margin-top: 1.5rem;">Beveiligde betaling voorbereiden...</h3>
+                <p>Je boeking via iDeal wordt verwerkt. Een moment geduld aub.</p>
+            </div>
+            <div id="checkout-success" class="checkout-state" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h3 style="margin-top: 1rem;">Betaling Geslaagd!</h3>
+                <p style="margin-bottom: 2rem;">Bedankt voor je reservering. Je tickets, de exacte startlocatie en praktische tips voor de tour zijn veilig verzonden naar <strong id="success-email">jouw e-mailadres</strong>.</p>
+                <button class="btn btn-primary" id="close-checkout">Terug naar home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Route Modal -->
+    <div id="route-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" aria-label="Sluiten">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image-col">
+                    <img id="modal-image" src="" alt="Locatie afbeelding">
+                </div>
+                <div class="modal-info-col">
+                    <h3 id="modal-title"></h3>
+                    <p id="modal-desc"></p>
+                    <div class="modal-map">
+                        <iframe id="modal-map-iframe" src="" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <img id="modal-extra-img" src="" alt="Extra Informatie" style="display: none; width: 100%; border-radius: var(--radius-md); margin-top: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="assets/js/main.js?v=2"></script>
+</body>
+</html>
